@@ -1,0 +1,31 @@
+name: Refresh market snapshots
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 8 * *'
+permissions:
+  contents: write
+concurrency:
+  group: atlas-snapshot-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || vars.ATLAS_AUTO_SYNC == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run sync -- --recent 6 --refresh
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+      - run: npm test && npm run build
+      - name: Commit changes to the archive
+        run: |
+          git add data/observations
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "data: refresh monthly UN Comtrade snapshots"
+            git push
+          fi
+
