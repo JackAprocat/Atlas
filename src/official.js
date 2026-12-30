@@ -639,8 +639,8 @@ function view() {
 }
 function go(heat) {
   const hash = heat ? "#peta-panas" : "#peta-dunia";
-  if (location.hash === hash) view();
-  else location.hash = hash;
+  if (location.hash !== hash) history.pushState(null, "", hash);
+  view();
 }
 $("mapUnit").onchange = (e) => {
   state.unit = e.target.value;

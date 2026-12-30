@@ -1,5 +1,9 @@
 # Riwayat Atlas
 
+## v0.1.1 · Navigasi peta
+
+- Pembukaan seluruh rute dan perpindahan antara peta panas dan peta dunia merender tampilan segera setelah pemilihan. Uji browser memeriksa hasil render pada Chromium Linux dan Windows.
+
 ## v0.1.0 · Demo analisis perdagangan
 
 - Prototipe awal menggunakan peta negara, benang perdagangan hijau, katalog HS enam digit, diagram perubahan produk per negara, pilihan bulan dan ekspor CSV. Mode simulasi tetap dapat diakses dari aplikasi.

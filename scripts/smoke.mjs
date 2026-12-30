@@ -55,7 +55,7 @@ try {
   assert.equal(csv.trim().split("\r\n").length, records.length + 1);
   await p.click("#allpartners");
   await p.click("#showAll");
-  assert.ok((await p.locator(".route").count()) > 5);
+  await p.waitForFunction(() => document.querySelectorAll(".route").length > 5);
   await p.locator(".partnerrow").first().click();
   assert.match(await p.locator("dialog").innerText(), /Nilai per ton/);
   await p.click("#close");
